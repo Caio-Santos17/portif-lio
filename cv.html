@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV — Caio dos Santos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --accent:   #0891b2; /* cyan-600 — legível sobre branco */
+            --ink:      #18181b; /* zinc-900 */
+            --muted:    #52525b; /* zinc-600 */
+            --border:   #e4e4e7; /* zinc-200 */
+            --bg:       #ffffff;
+            --tag-bg:   #f4f4f5; /* zinc-100 */
+        }
+
+        html {
+            font-size: 10pt;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 18mm 18mm 14mm;
+        }
+
+        /* ===== Typography ===== */
+        h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+        h2 { font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; font-weight: 500;
+             letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+             margin-bottom: 10px; }
+        h3 { font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+        p, li { font-size: 0.88rem; color: var(--muted); }
+        a { color: var(--accent); text-decoration: none; }
+
+        /* ===== Layout ===== */
+        .header { margin-bottom: 26px; }
+        .header-title { color: var(--ink); }
+        .header-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-top: 4px;
+            letter-spacing: 0.04em;
+        }
+        .contacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 20px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        .contacts a { color: var(--muted); }
+        .contacts a:hover { color: var(--accent); }
+
+        .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+        section { margin-bottom: 22px; }
+
+        /* ===== Section body ===== */
+        .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .section-line { flex: 1; height: 1px; background: var(--border); }
+
+        /* ===== Skill tags ===== */
+        .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            background: var(--tag-bg);
+            color: var(--muted);
+            padding: 3px 9px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        /* ===== Experience / Project items ===== */
+        .item { margin-bottom: 14px; }
+        .item-header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+        .item-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+        .item-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .item-sub { font-size: 0.78rem; color: var(--accent); margin: 1px 0 4px; font-weight: 500; }
+        .item p { margin-top: 4px; }
+        .item ul { padding-left: 16px; margin-top: 4px; }
+        .item li { margin-bottom: 2px; }
+
+        /* ===== Education ===== */
+        .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        /* ===== Print ===== */
+        @media print {
+            body { padding: 14mm 16mm 12mm; }
+            @page { size: A4; margin: 0; }
+            a { color: var(--muted) !important; }
+            .no-print { display: none; }
+        }
+
+        /* ===== Screen preview bar ===== */
+        @media screen {
+            body { box-shadow: 0 4px 24px rgba(0,0,0,0.08); margin: 24px auto; }
+            .preview-bar {
+                position: fixed; bottom: 20px; right: 20px;
+                display: flex; gap: 8px;
+            }
+            .preview-bar button {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.7rem;
+                padding: 7px 14px;
+                border-radius: 6px;
+                border: 1px solid var(--border);
+                background: white;
+                color: var(--ink);
+                cursor: pointer;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            }
+            .preview-bar button.primary {
+                background: var(--accent);
+                color: white;
+                border-color: var(--accent);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <h1 class="header-title">Caio dos Santos</h1>
+        <p class="header-sub">Data Scientist · People Analytics</p>
+        <div class="contacts">
+            <a href="mailto:caiodesouzasantos17@gmail.com">caiodesouzasantos17@gmail.com</a>
+            <a href="https://www.linkedin.com/in/caio-dos-santos-0928ab205/" target="_blank">linkedin.com/in/caio-dos-santos-0928ab205</a>
+            <a href="https://github.com/Caio-Santos17" target="_blank">github.com/Caio-Santos17</a>
+        </div>
+    </header>
+
+    <hr class="divider">
+
+    <!-- ===== RESUMO ===== -->
+    <section>
+        <div class="section-header">
+            <h2>Resumo</h2>
+            <div class="section-line"></div>
+        </div>
+        <p style="color: var(--ink); font-size: 0.9rem; line-height: 1.65;">
+            Cientista de Dados com foco em <strong>People Analytics</strong>, atuando na intersecção entre engenharia
+            de dados, modelagem estatística e estratégia de negócio. Experiência em construir pipelines de dados
+            de ponta a ponta — da ingestão em Databricks à entrega de análises estratégicas para liderança sênior e RH.
+            Formação com base sólida em computação científica (LNCC) e ciência da computação (Harvard CS50).
+        </p>
+    </section>
+
+    <!-- ===== COMPETÊNCIAS ===== -->
+    <section>
+        <div class="section-header">
+            <h2>Competências Técnicas</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+                <p style="font-size:0.78rem; font-weight:600; color:var(--ink); margin-bottom:5px;">Linguagens & Dados</p>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">dbt</span>
+                    <span class="tag">Spark</span>
+                </div>
+            </div>
+            <div>
+                <p style="font-size:0.78rem; font-weight:600; color:var(--ink); margin-bottom:5px;">Plataformas & Ferramentas</p>
+                <div class="tags">
+                    <span class="tag">Databricks</span>
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Data Warehouse</span>
+                    <span class="tag">Git</span>
+                </div>
+            </div>
+            <div style="margin-top:8px;">
+                <p style="font-size:0.78rem; font-weight:600; color:var(--ink); margin-bottom:5px;">Domínios</p>
+                <div class="tags">
+                    <span class="tag">People Analytics</span>
+                    <span class="tag">ETL / ELT</span>
+                    <span class="tag">Modelagem Preditiva</span>
+                </div>
+            </div>
+            <div style="margin-top:8px;">
+                <p style="font-size:0.78rem; font-weight:600; color:var(--ink); margin-bottom:5px;">Idiomas</p>
+                <div class="tags">
+                    <span class="tag">Português (nativo)</span>
+                    <span class="tag">Inglês</span>
+                    <span class="tag">Francês</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJETOS / EXPERIÊNCIA ===== -->
+    <section>
+        <div class="section-header">
+            <h2>Projetos Relevantes</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <!-- Projeto 1 -->
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">Estrutura Organizacional & Span of Control</span>
+                <span class="item-meta">ORG STRUCTURE</span>
+            </div>
+            <p>
+                Reconstrução do organograma técnico da empresa com categorização de cargos por área e grade.
+                Estudo de Span of Control para identificar irregularidades hierárquicas e mapeamento da
+                jornada interna de carreira — taxa de conversão para liderança e tempo médio até promoção.
+                Deu ao RH visibilidade inédita sobre gargalos de progressão e equidade.
+            </p>
+            <div class="tags" style="margin-top:6px;">
+                <span class="tag">Python</span><span class="tag">SQL</span>
+                <span class="tag">dbt</span><span class="tag">Databricks</span>
+            </div>
+        </div>
+
+        <!-- Projeto 2 -->
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">Dashboard de Clima & Demografia</span>
+                <span class="item-meta">CLIMATE ANALYTICS</span>
+            </div>
+            <p>
+                Pipeline completo para coleta e tratamento de avaliações de liderança (notas e feedback
+                textual), consolidado em dashboard estratégico com recortes por VP, gerência, coordenação,
+                localidade, gênero e demografia. Feedbacks dispersos transformados em insights acionáveis
+                para o board.
+            </p>
+            <div class="tags" style="margin-top:6px;">
+                <span class="tag">Power BI</span><span class="tag">dbt</span><span class="tag">Data Warehouse</span>
+            </div>
+        </div>
+
+        <!-- Projeto 3 -->
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">Gestão Preditiva de Horas Extras</span>
+                <span class="item-meta">PREDICTIVE MODEL</span>
+            </div>
+            <p>
+                Análise preditiva e descritiva de horas extras identificando funcionários com saldos
+                credores ou devedores próximos do vencimento na janela crítica de 3 meses.
+                Mitigação direta de passivos trabalhistas via modelagem temporal e alertas automatizados.
+            </p>
+            <div class="tags" style="margin-top:6px;">
+                <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Time Series</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FORMAÇÃO ===== -->
+    <section>
+        <div class="section-header">
+            <h2>Formação & Certificações</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="edu-grid">
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">LNCC — Lab. Nacional de Computação Científica</span>
+                </div>
+                <p class="item-sub">Programa de Verão · 6 Certificados</p>
+                <p>
+                    Imersão em pesquisa no principal laboratório de computação científica do Brasil.
+                    Computação científica, análise de dados e modelagem numérica.
+                </p>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">Harvard University</span>
+                </div>
+                <p class="item-sub">CS50: Introduction to Computer Science</p>
+                <p>
+                    Algoritmos, estruturas de dados, programação em C, Python e pensamento computacional.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BOTÕES SCREEN-ONLY ===== -->
+    <div class="preview-bar no-print">
+        <button onclick="window.history.back()">← Voltar</button>
+        <button class="primary" onclick="window.print()">Exportar PDF</button>
+    </div>
+
+</body>
+</html>
